@@ -55,8 +55,8 @@ export function SegmentedControl<T extends string>({
             style={[
               styles.segment,
               {
-                backgroundColor: active ? colors.brandSecondary : 'transparent',
-                borderColor: active ? colors.brandSecondaryDark : 'transparent',
+                backgroundColor: active ? colors.accent : 'transparent',
+                borderColor: active ? colors.accentHover : 'transparent',
                 borderWidth: active ? 1 : 0,
                 borderRadius: radii.full,
               },

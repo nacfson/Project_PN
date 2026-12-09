@@ -88,7 +88,7 @@ export function Button({
     switch (normalizedVariant) {
       case 'primary':
         return {
-          backgroundColor: pressed || hovered ? colors.primary : colors.brandPrimary,
+          backgroundColor: pressed || hovered ? colors.primaryHover : colors.primary,
           borderWidth: 0,
           shadowColor: colors.primaryHover,
           shadowOffset: { width: 0, height: pressed ? 1 : 4 },
@@ -98,7 +98,7 @@ export function Button({
         };
       case 'secondary':
         return {
-          backgroundColor: pressed || hovered ? colors.brandSecondaryDark : colors.brandSecondary,
+          backgroundColor: pressed || hovered ? colors.accentHover : colors.accent,
           borderWidth: 0,
           shadowColor: colors.accentHover,
           shadowOffset: { width: 0, height: pressed ? 1 : 4 },
@@ -110,7 +110,7 @@ export function Button({
         return {
           backgroundColor: pressed || hovered ? colors.dangerSurface : 'transparent',
           borderWidth: 2,
-          borderColor: colors.brandPrimary,
+          borderColor: colors.primary,
         };
       case 'link':
         return {
@@ -132,15 +132,17 @@ export function Button({
     }
   };
 
-  const textColor =
+  const getTextColor = (pressed: boolean, hovered: boolean): string =>
     normalizedVariant === 'primary' ||
     normalizedVariant === 'secondary' ||
     normalizedVariant === 'danger'
       ? colors.onPrimary
       : normalizedVariant === 'quiet'
-        ? colors.brandPrimary
+        ? pressed || hovered
+          ? colors.primaryHover
+          : colors.primary
         : normalizedVariant === 'link'
-          ? colors.brandSecondary
+          ? colors.accent
           : colors.text;
 
   const horizontalPadding =
@@ -180,7 +182,7 @@ export function Button({
           },
           getVariantContainerStyle(state.pressed, hovered),
           focused && Platform.OS === 'web'
-            ? ({ outlineWidth: 4, outlineStyle: 'solid', outlineColor: colors.brandSecondary, outlineOffset: 2 } as unknown as ViewStyle)
+            ? ({ outlineWidth: 4, outlineStyle: 'solid', outlineColor: colors.focusRing, outlineOffset: 2 } as unknown as ViewStyle)
             : null,
           fullWidth && styles.fullWidth,
           style,
@@ -188,30 +190,36 @@ export function Button({
       }}
       {...rest}
     >
-      <View style={styles.content}>
-        {loading ? (
-          <ActivityIndicator color={textColor} />
-        ) : (
-          <>
-            {iconLeft && <Icon name={iconLeft} size="sm" color={textColor} />}
-            <Text
-              role="display"
-              variant={size === 'hero' || size === 'lg' ? 'body' : 'bodySmall'}
-              style={{
-                color: textColor,
-                fontSize: size === 'hero' || size === 'lg' ? 18 : size === 'sm' ? 14 : 16,
-                fontWeight: '700',
-                textAlign: 'center',
-              }}
-              numberOfLines={1}
-            >
-              {label}
-            </Text>
-            {iconRight && <Icon name={iconRight} size="sm" color={textColor} />}
-            {hint}
-          </>
-        )}
-      </View>
+      {(state) => {
+        const hovered = Boolean((state as { hovered?: boolean }).hovered);
+        const textColor = getTextColor(state.pressed, hovered);
+        return (
+          <View style={styles.content}>
+            {loading ? (
+              <ActivityIndicator color={textColor} />
+            ) : (
+              <>
+                {iconLeft && <Icon name={iconLeft} size="sm" color={textColor} />}
+                <Text
+                  role="display"
+                  variant={size === 'hero' || size === 'lg' ? 'body' : 'bodySmall'}
+                  style={{
+                    color: textColor,
+                    fontSize: size === 'hero' || size === 'lg' ? 18 : size === 'sm' ? 14 : 16,
+                    fontWeight: '700',
+                    textAlign: 'center',
+                  }}
+                  numberOfLines={1}
+                >
+                  {label}
+                </Text>
+                {iconRight && <Icon name={iconRight} size="sm" color={textColor} />}
+                {hint}
+              </>
+            )}
+          </View>
+        );
+      }}
     </Pressable>
   );
 }

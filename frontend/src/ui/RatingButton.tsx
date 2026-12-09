@@ -26,13 +26,12 @@ export function RatingButton({ option, onPress, style }: RatingButtonProps) {
   const isGood = option.rating === 'good';
   const isEasy = option.rating === 'easy';
   const isHard = option.rating === 'hard';
-  const isAgain = option.rating === 'again';
   const showShortcut = Platform.OS === 'web' && !option.compact && Boolean(option.shortcutKey);
 
   const bg = isGood
-    ? colors.successBright
+    ? colors.success
     : isEasy
-      ? colors.brandSecondary
+      ? colors.accent
       : isHard
         ? colors.surfaceHighlight
         : colors.dangerSurface;
@@ -40,12 +39,12 @@ export function RatingButton({ option, onPress, style }: RatingButtonProps) {
   const border = isGood
     ? colors.success
     : isEasy
-      ? colors.brandSecondaryDark
+      ? colors.accentHover
       : isHard
-        ? colors.warningBright
-        : colors.brandPrimary;
+        ? colors.warning
+        : colors.danger;
 
-  const fg = isGood || isEasy ? colors.onPrimary : isHard ? colors.warning : colors.danger;
+  const fg = isGood || isEasy ? colors.onPrimary : isHard ? colors.warning : colors.primaryHover;
 
   return (
     <Pressable
@@ -85,8 +84,8 @@ export function RatingButton({ option, onPress, style }: RatingButtonProps) {
         style={[
           styles.interval,
           {
-            color: isAgain ? colors.danger : fg,
-            opacity: isGood || isEasy ? 0.9 : 0.85,
+            color: fg,
+            opacity: 1,
             fontWeight: '600',
           },
         ]}
