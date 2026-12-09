@@ -125,7 +125,7 @@ export function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
                     borderRadius: radii.md,
                     borderWidth: 2,
                     borderColor: isFocused
-                      ? colors.warningBright
+                      ? colors.warning
                       : hovered
                         ? colors.hairline
                         : 'transparent',
@@ -143,7 +143,7 @@ export function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
               {options.tabBarIcon
                 ? options.tabBarIcon({
                     focused: isFocused,
-                    color: isFocused ? colors.brandPrimary : colors.textSecondary,
+                    color: isFocused ? colors.primary : colors.textSecondary,
                     size: 22,
                   })
                 : null}

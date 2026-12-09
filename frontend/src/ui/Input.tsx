@@ -60,10 +60,10 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   const hasTrailing = showLoading || secureTextEntryToggle || showClear || Boolean(trailing);
 
   const borderColor = error
-    ? colors.brandPrimary
+    ? colors.danger
     : focused
-      ? colors.brandSecondary
-      : colors.controlBorder;
+      ? colors.focusRing
+      : colors.controlBorderStrong;
 
   const fontStyle = isDisplay
     ? {
@@ -92,7 +92,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             gap: spacing.sm,
           },
           Platform.OS === 'web' && focused
-            ? ({ outlineWidth: 4, outlineStyle: 'solid', outlineColor: colors.infoSurface } as unknown as ViewStyle)
+            ? ({ outlineWidth: 4, outlineStyle: 'solid', outlineColor: colors.focusRing } as unknown as ViewStyle)
             : null,
         ]}
       >

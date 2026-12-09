@@ -23,12 +23,12 @@ export function Chip({ label, selected = false, count, icon, ...rest }: ChipProp
           {
             height: 36,
             backgroundColor: selected
-              ? colors.brandSecondary
+              ? colors.accent
               : hovered || state.pressed
                 ? colors.fillAlt
                 : colors.fill,
             borderColor: selected
-              ? colors.brandSecondary
+              ? colors.accent
               : hovered || state.pressed
                 ? colors.controlBorder
                 : colors.hairline,
@@ -65,7 +65,7 @@ export function Chip({ label, selected = false, count, icon, ...rest }: ChipProp
             tabular
             style={{
               color: selected ? colors.onPrimary : colors.textSecondary,
-              opacity: 0.85,
+              opacity: 1,
               fontSize: 12,
               fontWeight: '700',
             }}

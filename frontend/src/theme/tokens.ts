@@ -1,5 +1,6 @@
 const semanticPalette = {
   // KidLearn Design System Palette
+  // Bright decorative tokens (illustrations/accents only; interactive primitives must use AA semantic tokens below)
   brandPrimary: '#EF4444',
   brandPrimaryDark: '#DC2626',
   brandSecondary: '#3B82F6',
@@ -16,12 +17,13 @@ const semanticPalette = {
   textMuted: '#4B5563',
   hairline: '#E5E7EB',
   divider: '#E5E7EB',
-  controlBorder: '#9CA3AF',
+  controlBorder: '#9CA3AF', // Decorative/hairline only; use controlBorderStrong for interactive control boundaries
   controlBorderHover: '#6B7280',
   controlBorderStrong: '#6B7280',
   fill: '#F3F4F6',
   fillAlt: '#E5E7EB',
   fillSubtle: '#FEF3C7',
+  // WCAG 2.2 AA compliant interactive semantic tokens
   primary: '#DC2626',
   primaryHover: '#B91C1C',
   onPrimary: '#FFFFFF',
@@ -30,12 +32,12 @@ const semanticPalette = {
   danger: '#DC2626',
   dangerSurface: '#FEF2F2',
   success: '#15803D',
-  successBright: '#22C55E',
+  successBright: '#22C55E', // Decorative only; use success for interactive surfaces/text
   successSurface: '#DCFCE7',
   warning: '#B45309',
-  warningBright: '#F59E0B',
+  warningBright: '#F59E0B', // Decorative only; use warning for interactive text/borders
   warningSurface: '#FEF3C7',
-  infoSurface: '#DBEAFE',
+  infoSurface: '#DBEAFE', // Soft surface tint only; use focusRing for focus indicators
   focusRing: '#2563EB',
   scrim: 'rgba(31, 41, 55, 0.4)',
 } as const;
