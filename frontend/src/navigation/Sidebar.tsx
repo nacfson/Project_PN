@@ -11,8 +11,8 @@ export function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { t, languageLabel } = useAppLanguage();
   const { targetLanguage, displayLanguage } = useActiveTargetLanguage();
 
-  const targetName = displayLanguage || languageLabel(targetLanguage || 'en');
-  const nativeName = languageLabel('ko');
+  const targetName = languageLabel(targetLanguage ?? undefined);
+  const nativeName = languageLabel(displayLanguage ?? undefined);
   const pairLabel = t('nav.languagePair', { target: targetName, native: nativeName });
 
   return (
